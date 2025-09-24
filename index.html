@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia de Piano 🎹 - Para Jóvenes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ESTILOS GENERALES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        /* PANTALLA DE CARGA */
+        #loadingScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0f0c29;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 1000;
+            color: #fff;
+            font-size: 24px;
+        }
+        
+        .logo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 40px rgba(142, 45, 226, 0.6);
+        }
+        
+        .logo i {
+            font-size: 50px;
+            color: white;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .loading-text {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+        
+        .progress-bar {
+            width: 300px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, #8E2DE2, #4A00E0);
+            border-radius: 3px;
+            transition: width 3s ease;
+        }
+        
+        /* LOGIN */
+        #loginContainer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            width: 100%;
+            max-width: 450px;
+            margin-bottom: -1px;
+            z-index: 1;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            border-radius: 10px 10px 0 0;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .auth-tab.active {
+            background: rgba(255, 255, 255, 0.15);
+            border-bottom: 3px solid #8E2DE2;
+        }
+        
+        .login-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 0 0 20px 20px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: translateY(0);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .login-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .login-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #8E2DE2, #4A00E0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        
+        .login-subtitle {
+            color: #a0a0d0;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .input-group {
+            margin: 20px 0;
+            width: 100%;
+            position: relative;
+        }
+        
+        .input-group i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8E2DE2;
+            font-size: 1.2rem;
+        }
+        
+        .input-group input {
+            padding: 16px 20px 16px 55px;
+            width: 100%;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #8E2DE2;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 0 4px rgba(142, 45, 226, 0.15);
+        }
+        
+        .input-group input::placeholder {
+            color: #a0a0d0;
+        }
+        
+        .login-btn {
+            background: linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%);
+            color: white;
+            padding: 16px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(142, 45, 226, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(142, 45, 226, 0.4);
+        }
+        
+        .login-btn:active {
+            transform: translateY(0);
+        }
+        
+        .login-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .login-btn:hover::after {
+            left: 100%;
+        }
+        
+        /* MENÚ PRINCIPAL */
+        #mainMenu {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+            padding: 20px;
+        }
+        
+        .floating-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: url('https://images.unsplash.com/photo-1571974599782-87624638275f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+            background-size: cover;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 80px;
+        }
+        
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .welcome-title {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #8E2DE2, #4A00E0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        
+        .welcome-subtitle {
+            color: #a0a0d0;
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .user-info {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 30px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .floating-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .floating-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .floating-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .floating-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #8E2DE2, #4A00E0);
+        }
+        
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .card-desc {
+            color: #a0a0d0;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        /* REPERTORIO */
+        .repertorio-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .tonalidad-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .tonalidad-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .tonalidad-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .tonalidad-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #8E2DE2;
+        }
+        
+        .canciones-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .cancion-item {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+        }
+        
+        .cancion-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* MENÚ HAMBURGUESA */
+        #hamburger {
+            position: fixed;
+            top: 25px;
+            left: 25px;
+            cursor: pointer;
+            z-index: 2000;
+            background: linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(142, 45, 226, 0.4);
+            transition: all 0.3s;
+        }
+        
+        #hamburger:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(142, 45, 226, 0.5);
+        }
+        
+        .bar {
+            width: 30px;
+            height: 3px;
+            background: #fff;
+            margin: 3px 0;
+            transition: 0.4s;
+            border-radius: 2px;
+        }
+        
+        #sideMenu {
+            position: fixed;
+            left: -300px;
+            top: 0;
+            width: 300px;
+            height: 100%;
+            background: rgba(15, 12, 41, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 100px 30px 30px;
+            transition: 0.5s;
+            z-index: 1500;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.3);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        #sideMenu.menu-open {
+            left: 0;
+        }
+        
+        .menu-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(to right, #8E2DE2, #4A00E0);
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .menu-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        #sideMenu button {
+            background: transparent;
+            border: none;
+            color: white;
+            text-align: left;
+            padding: 15px 20px;
+            margin: 8px 0;
+            cursor: pointer;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        #sideMenu button:hover {
+            background: rgba(142, 45, 226, 0.2);
+            transform: translateX(5px);
+        }
+        
+        #sideMenu button i {
+            width: 25px;
+            text-align: center;
+        }
+        
+        /* NOTIFICACIONES */
+        .notification {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            padding: 15px 25px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%);
+            color: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            z-index: 3000;
+            transform: translateX(100%);
+            transition: transform 0.5s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.error {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+        }
+        
+        .notification.success {
+            background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+        }
+        
+        .notification.info {
+            background: linear-gradient(135deg, #4A00E0 0%, #8E2DE2 100%);
+        }
+        
+        .notification.warning {
+            background: linear-gradient(135deg, #ff9800 0%, #ff5722 100%);
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .login-card {
+                padding: 30px 20px;
+            }
+            
+            .login-title {
+                font-size: 2rem;
+            }
+            
+            .welcome-title {
+                font-size: 2.2rem;
+            }
+            
+            .welcome-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .floating-cards, .repertorio-container {
+                grid-template-columns: 1fr;
+            }
+            
+            #hamburger {
+                width: 50px;
+                height: 50px;
+            }
+            
+            #sideMenu {
+                width: 250px;
+            }
+            
+            .notification {
+                top: 15px;
+                right: 15px;
+                left: 15px;
+                text-align: center;
+            }
+        }
+        
+        /* EFECTOS DE PARTÍCULAS FLOTANTES */
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(142, 45, 226, 0.15);
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* ESTILOS PARA TABLAS */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background: rgba(142, 45, 226, 0.2);
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+    </style>
+</head>
+<body>
+
+<!-- PARTÍCULAS FLOTANTES -->
+<div class="floating-particles" id="particles"></div>
+
+<!-- PANTALLA DE CARGA -->
+<div id="loadingScreen">
+    <div class="logo">
+        <i class="fas fa-music"></i>
+    </div>
+    <div class="loading-text">CARGANDO ACADEMIA DE PIANO</div>
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+</div>
+
+<!-- LOGIN/REGISTRO -->
+<div id="loginContainer">
+    <div class="auth-tabs">
+        <div class="auth-tab active" id="loginTab" onclick="showLoginForm()">Iniciar Sesión</div>
+        <div class="auth-tab" id="registerTab" onclick="showRegisterForm()">Crear Cuenta</div>
+    </div>
+    
+    <!-- FORMULARIO DE LOGIN -->
+    <div class="login-card" id="loginForm">
+        <h1 class="login-title">Academia de Piano</h1>
+        <p class="login-subtitle">Donde los jóvenes descubren el arte de la música</p>
+        
+        <div class="input-group">
+            <i class="fas fa-user"></i>
+            <input type="text" id="loginUsername" placeholder="Nombre de usuario">
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="loginPassword" placeholder="Contraseña">
+        </div>
+        
+        <div class="input-group" style="flex-direction: row; align-items: center; justify-content: flex-start;">
+            <input type="checkbox" id="rememberMe" style="width: auto; margin-right: 10px;">
+            <label for="rememberMe" style="color: #a0a0d0; cursor: pointer;">Recordar mi usuario</label>
+        </div>
+        
+        <button class="login-btn" onclick="login()">
+            <i class="fas fa-sign-in-alt"></i> Acceder
+        </button>
+    </div>
+    
+    <!-- FORMULARIO DE REGISTRO -->
+    <div class="login-card" id="registerForm" style="display: none;">
+        <h1 class="login-title">Crear Cuenta</h1>
+        <p class="login-subtitle">Únete a nuestra academia de piano</p>
+        
+        <div class="input-group">
+            <i class="fas fa-user"></i>
+            <input type="text" id="regUsername" placeholder="Nombre de usuario">
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="regEmail" placeholder="Correo electrónico">
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="regPassword" placeholder="Contraseña">
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="regConfirmPassword" placeholder="Confirmar contraseña">
+        </div>
+        
+        <button class="login-btn" onclick="register()">
+            <i class="fas fa-user-plus"></i> Crear Cuenta
+        </button>
+    </div>
+</div>
+
+<!-- MENÚ PRINCIPAL -->
+<div id="mainMenu">
+    <div class="floating-bg"></div>
+    
+    <!-- Menú Hamburguesa -->
+    <div id="hamburger" onclick="toggleMenu()">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+    
+    <div class="main-content">
+        <div class="welcome-section">
+            <h1 class="welcome-title" id="welcomeUser">Bienvenido</h1>
+            <p class="welcome-subtitle">Disfruta de tu experiencia musical</p>
+            <div class="user-info" id="userInfo">
+                <i class="fas fa-user"></i> <span id="userRole">Usuario</span>
+            </div>
+        </div>
+        
+        <div class="floating-cards" id="mainOptions">
+            <!-- Opciones se cargan dinámicamente según el tipo de usuario -->
+        </div>
+
+        <!-- SECCIÓN DE REPERTORIO (oculta inicialmente) -->
+        <div id="repertorioSection" style="display: none;">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #8E2DE2;">Repertorio de Alabanza - Linaje Escogido</h2>
+            
+            <!-- Barra de búsqueda -->
+            <div style="margin-bottom: 20px; text-align: center;">
+                <div class="input-group" style="max-width: 500px; margin: 0 auto;">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchSongs" placeholder="Buscar canción..." onkeyup="filterSongs()">
+                </div>
+            </div>
+            
+            <div class="repertorio-container" id="repertorioContainer">
+                <!-- El repertorio se cargará dinámicamente -->
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="login-btn" onclick="showMainOptions()" style="width: auto; padding: 10px 20px;">
+                    <i class="fas fa-arrow-left"></i> Volver al Menú Principal
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MENÚ LATERAL -->
+<div id="sideMenu">
+    <div class="menu-header">
+        <h2 class="menu-title">Menú de Navegación</h2>
+    </div>
+    
+    <button onclick="showMainOptions()">
+        <i class="fas fa-home"></i> Inicio
+    </button>
+    
+    <button onclick="showSection('teoria')">
+        <i class="fas fa-music"></i> Teoría Musical
+    </button>
+    
+    <button onclick="showRepertorio()">
+        <i class="fas fa-book"></i> Repertorio
+    </button>
+    
+    <button onclick="showSection('progreso')">
+        <i class="fas fa-chart-line"></i> Mi Progreso
+    </button>
+    
+    <button id="adminSection" style="display: none;" onclick="showSection('gestion')">
+        <i class="fas fa-users"></i> Gestión de Alumnos
+    </button>
+    
+    <button onclick="showSection('configuracion')">
+        <i class="fas fa-cog"></i> Configuración
+    </button>
+    
+    <button onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+    </button>
+</div>
+
+<script>
+// Configuración de la API - AJUSTA ESTA URL SEGÚN TU CONFIGURACIÓN
+const API_URL = 'http://localhost/academia_piano/api.php';
+
+// USUARIOS PREDEFINIDOS (solo para fallback)
+const predefinedUsers = [
+    {
+        username: "Lissandro",
+        password: "Lissandro10garcia",
+        email: "lissandro@academia.com",
+        role: "admin"
+    },
+    {
+        username: "Levi",
+        password: "levilleda",
+        email: "levi@academia.com",
+        role: "user"
+    }
+];
+
+// REPERTORIO DE CANCIONES (solo para fallback)
+const repertorio = {
+    "C": ["Gracias", "La mesa", "Heme aquí"],
+    "Cm": ["Yo venceré", "Los muros caerán", "¿Dónde están?", "Libertad", "Derrama de tu vino Señor", 
+          "Como podremos callar", "Remolineando", "Cuando pienso", "Sube, sube, sube", "Grita, canta, danza",
+          "Bueno es Dios", "Fiesta (MSM)", "Como hizo David", "Cantos de liberación", "Estoy tan agradecido",
+          "Oh casa de Israel", "Volveremos Cantando"],
+    "C#m": ["Jehová edifica"],
+    "D": ["Se acerca el día", "Magnífico", "Río de alabanza", "Tú has sido fiel"],
+    "Dm": ["Gran rey", "Invencible", "El camino del Señor", "Ante el rey", "Aceite fresco", "Las riquezas",
+          "Flechas", "Venid todos y celebrad", "El poderoso de Israel"],
+    "E": ["Hay gran voz", "Campamento celestial", "Mas tu oh, Jehová"],
+    "Em": ["Natsach (más que vencedor)", "Danza de amor", "Regocijate oh moradora de Sion", "Camino al cielo",
+          "Vuelvo a mi hogar", "En el principio", "Grande es el Señor", "Con júbilo y alegría", "Entonces la iglesia",
+          "Perfume de primavera", "La casa del herrero", "Yo hare una fiesta", "Hay fiesta, fiesta", "Tú me reivindicarás",
+          "La recompensa", "Aplaudid", "Por la espada de Jehová", "Yo iré", "Cántico nuevo", "Le llaman guerrero"],
+    "F": ["Cristo está aquí", "Señor eres grande", "Al santo lugar", "En totalidad a ti", "Glorificate", "Te amo", "Tú nos escogiste"],
+    "F#m": ["Demos con panderos"],
+    "G": ["Me alegraré en Él", "Libre", "Ya ha llegado", "Ven y Danza", "Algo está cayendo aquí", "Tu río fluirá",
+          "Cristo, heme aquí", "Tu nombre levantaré", "Rey de Justicia", "Quiero conocer a Jesús", "Ven espíritu ven",
+          "Al borde", "No hay nadie como tú", "Temprano yo te buscaré", "Dios de milagros", "Cuando estoy ante ti",
+          "Cristo yo te amo", "Hay momentos que", "Mi amado es para mí", "Te exalto", "La bondad de Dios", "Santo por siempre",
+          "Como la primera vez", "Cristo Jesús eres mi plenitud"],
+    "Gm": ["Llevando el arca del pacto", "Heredando el reino", "Me deleito en tu amor", "Jehová Guibbor", "Jehová Guibbor Rey vencedor", "Grandes cosas"],
+    "A": ["Hijo de Dios", "Si acaso se me olvida", "Venció", "Agnus Dei", "Revelación", "Al alto y sublime", "Hermoso eres",
+          "Al estar aquí", "Estamos aquí", "Te anhelo", "Atréeme a ti", "Digno eres Señor", "Aquí estoy", "A ti atribuimos",
+          "Cuan grande amor", "Más el Dios de toda gracia"],
+    "Am": ["Pronto vendrá", "Compostura", "Hay alegría", "Medley SF", "Me gozaré", "Levántate", "Me libero tu poder", "Ha exhibido",
+          "Con gozo", "El santo", "Ya se oye el shofar", "Toda la noche", "El señor es mi rey", "Espíritu de Dios", "Viene el día",
+          "La voz de mi amado", "Hossana al altísimo", "Vengo a tu altar", "Vamos a la casa de David", "Con gozo cantaré a Jehová",
+          "Me diste tanto amor", "Mirad cuan bueno", "Bautizame"],
+    "Bb": ["Dando vueltas", "Una eternidad", "Adorarte", "A Dios sea la gloria"],
+    "Bm": ["El me rodeo", "Libre soy, libre soy", "El Dios de Israel", "Soy tuyo"],
+    "Adoración": ["Al que está sentado en el trono", "Poderoso Dios", "Quiero llenar tu trono", "Te adoro a ti", "Exquisita presencia",
+                 "Atréeme en pos de ti", "Cuan grande es Dios", "Listo para nuestro encuentro", "Gracias", "A quién iré", "Soberano",
+                 "Sobre alas de paloma", "Estás aquí", "Enséñame", "De tal manera", "Como el ciervo", "Precioso Jesús", "Lo hiciste por amor",
+                 "Dame de beber", "Renuévame", "Que dulce es estar", "Maravilloso", "Tu fidelidad", "Volveremos a casa", "Hoy he venido a este lugar",
+                 "Hoy he venido con dulces palabras", "Santo es el Señor", "Jesús", "Rey glorioso", "Toda la gloria", "El canto de los redimidos",
+                 "Creo en ti", "Preciosa sangre", "En ti", "Tú con tu luz", "Perfume a tus pies", "Cristo (MSM)", "Palabras de verdad", "En tu presencia",
+                 "Amanos tu presencia", "Perfume de adoración", "Mejor es tu presencia", "Yo te anhelo", "Te adoraré", "Quiero volver a empezar",
+                 "Damos honor to ti", "Bendeciré al Señor", "Tu presencia es nuestro hogar"]
+};
+
+// Usuario actual
+let currentUser = null;
+
+// Crear partículas flotantes
+function createParticles() {
+    const container = document.getElementById('particles');
+    const colors = ['rgba(142, 45, 226, 0.15)', 'rgba(74, 0, 224, 0.15)', 'rgba(255, 255, 255, 0.1)'];
+    
+    for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        const size = Math.random() * 30 + 5;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.top = `${Math.random() * 100}vh`;
+        particle.style.left = `${Math.random() * 100}vw`;
+        
+        particle.style.animationDuration = `${Math.random() * 15 + 10}s`;
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        
+        container.appendChild(particle);
+    }
+}
+
+// CARGA INICIAL
+window.onload = async () => {
+    // Crear partículas
+    createParticles();
+    
+    // Animar barra de progreso
+    const progressBar = document.getElementById('progress');
+    let width = 0;
+    const interval = setInterval(() => {
+        if (width >= 100) {
+            clearInterval(interval);
+            document.getElementById('loadingScreen').style.display = 'none';
+            
+            // Verificar si hay usuario en sesión
+            const savedUser = localStorage.getItem('currentPianoUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showMainMenu();
+            }
+        } else {
+            width++;
+            progressBar.style.width = width + '%';
+        }
+    }, 30);
+};
+
+// MOSTRAR FORMULARIOS DE LOGIN/REGISTRO
+function showLoginForm() {
+    document.getElementById('loginTab').classList.add('active');
+    document.getElementById('registerTab').classList.remove('active');
+    document.getElementById('loginForm').style.display = 'block';
+    document.getElementById('registerForm').style.display = 'none';
+}
+
+function showRegisterForm() {
+    document.getElementById('registerTab').classList.add('active');
+    document.getElementById('loginTab').classList.remove('active');
+    document.getElementById('loginForm').style.display = 'none';
+    document.getElementById('registerForm').style.display = 'block';
+}
+
+// FUNCIÓN DE LOGIN CON API
+async function login() {
+    const username = document.getElementById('loginUsername').value;
+    const password = document.getElementById('loginPassword').value;
+
+    if (!username || !password) {
+        showNotification("Por favor completa todos los campos", "error");
+        return;
+    }
+
+    try {
+        const response = await fetch(API_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                action: 'login',
+                username: username,
+                password: password
+            })
+        });
+
+        const data = await response.json();
+        
+        if (data.success) {
+            currentUser = data.user;
+            localStorage.setItem('currentPianoUser', JSON.stringify(data.user));
+            
+            // Guardar preferencia de recordar usuario
+            if (document.getElementById('rememberMe').checked) {
+                localStorage.setItem('rememberUser', 'true');
+            } else {
+                localStorage.removeItem('rememberUser');
+            }
+            
+            showNotification(`¡Bienvenido ${data.user.username}!`, "success");
+            showMainMenu();
+        } else {
+            // Fallback a usuarios predefinidos si la API falla
+            const user = predefinedUsers.find(u => u.username === username && u.password === password);
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentPianoUser', JSON.stringify(user));
+                showNotification(`¡Bienvenido ${user.username}! (Modo offline)`, "success");
+                showMainMenu();
+            } else {
+                showNotification(data.message || "Usuario o contraseña incorrectos", "error");
+            }
+        }
+    } catch (error) {
+        // Fallback a usuarios predefinidos si hay error de conexión
+        const user = predefinedUsers.find(u => u.username === username && u.password === password);
+        if (user) {
+            currentUser = user;
+            localStorage.setItem('currentPianoUser', JSON.stringify(user));
+            showNotification(`¡Bienvenido ${user.username}! (Modo offline)`, "success");
+            showMainMenu();
+        } else {
+            showNotification("Error de conexión. Verifica que el servidor esté funcionando.", "error");
+        }
+        console.error('Error en login:', error);
+    }
+}
+
+// FUNCIÓN DE REGISTRO CON API
+async function register() {
+    const username = document.getElementById('regUsername').value;
+    const email = document.getElementById('regEmail').value;
+    const password = document.getElementById('regPassword').value;
+    const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+    if (!username || !email || !password || !confirmPassword) {
+        showNotification("Todos los campos son obligatorios", "error");
+        return;
+    }
+    
+    if (password !== confirmPassword) {
+        showNotification("Las contraseñas no coinciden", "error");
+        return;
+    }
+    
+    if (password.length < 6) {
+        showNotification("La contraseña debe tener al menos 6 caracteres", "error");
+        return;
+    }
+    
+    // Validar formato de email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        showNotification("Por favor ingresa un email válido", "error");
+        return;
+    }
+
+    try {
+        const response = await fetch(API_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                action: 'register',
+                username: username,
+                email: email,
+                password: password
+            })
+        });
+
+        const data = await response.json();
+        
+        if (data.success) {
+            showNotification(data.message, "success");
+            showLoginForm();
+            
+            // Limpiar formulario
+            document.getElementById('regUsername').value = '';
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regPassword').value = '';
+            document.getElementById('regConfirmPassword').value = '';
+        } else {
+            showNotification(data.message, "error");
+        }
+    } catch (error) {
+        showNotification("Error de conexión con el servidor. No se pudo crear la cuenta.", "error");
+        console.error('Error en registro:', error);
+    }
+}
+
+// FUNCIÓN PARA OBTENER CANCIONES DESDE LA BD
+async function getSongsFromDatabase() {
+    try {
+        const response = await fetch(`${API_URL}?action=getSongs`);
+        if (!response.ok) {
+            throw new Error('Error en la respuesta del servidor');
+        }
+        
+        const songs = await response.json();
+        
+        // Convertir el formato para que coincida con tu estructura actual
+        const repertorio = {};
+        songs.forEach(song => {
+            if (!repertorio[song.tonalidad]) {
+                repertorio[song.tonalidad] = [];
+            }
+            repertorio[song.tonalidad].push(song.titulo);
+        });
+        
+        return repertorio;
+    } catch (error) {
+        console.error('Error al obtener canciones:', error);
+        return null;
+    }
+}
+
+// MODIFICA LA FUNCIÓN showRepertorio
+async function showRepertorio() {
+    // Ocultar opciones principales
+    document.getElementById('mainOptions').style.display = 'none';
+    
+    // Mostrar sección de repertorio
+    document.getElementById('repertorioSection').style.display = 'block';
+    
+    // Mostrar mensaje de carga
+    const container = document.getElementById('repertorioContainer');
+    container.innerHTML = '<div style="text-align: center; padding: 40px; color: #a0a0d0;"><i class="fas fa-spinner fa-spin"></i> Cargando repertorio...</div>';
+    
+    try {
+        // Obtener canciones desde la base de datos
+        const repertorioFromDB = await getSongsFromDatabase();
+        
+        let repertorioFinal;
+        if (repertorioFromDB && Object.keys(repertorioFromDB).length > 0) {
+            repertorioFinal = repertorioFromDB;
+            showNotification("Repertorio cargado desde la base de datos", "success");
+        } else {
+            repertorioFinal = repertorio;
+            showNotification("Usando repertorio local (modo offline)", "info");
+        }
+        
+        // Renderizar el repertorio
+        renderRepertorio(repertorioFinal);
+        
+    } catch (error) {
+        showNotification("Error al cargar el repertorio", "error");
+        console.error('Error:', error);
+    }
+    
+    closeMenu();
+}
+
+// MODIFICA LA FUNCIÓN renderRepertorio
+async function renderRepertorio(repertorioData = repertorio) {
+    const container = document.getElementById('repertorioContainer');
+    container.innerHTML = '';
+    
+    // Ordenar tonalidades alfabéticamente
+    const tonalidades = Object.keys(repertorioData).sort();
+    
+    for (const tonalidad of tonalidades) {
+        const canciones = repertorioData[tonalidad];
+        const tonalidadCard = document.createElement('div');
+        tonalidadCard.className = 'tonalidad-card';
+        
+        tonalidadCard.innerHTML = `
+            <div class="tonalidad-header">
+                <div class="tonalidad-title">Tonalidad: ${tonalidad}</div>
+                <div class="tonalidad-count">${canciones.length} canción${canciones.length !== 1 ? 'es' : ''}</div>
+            </div>
+            <div class="canciones-list">
+                ${canciones.map(cancion => `
+                    <div class="cancion-item">
+                        <i class="fas fa-music" style="margin-right: 10px; color: #8E2DE2;"></i>
+                        ${cancion}
+                    </div>
+                `).join('')}
+            </div>
+        `;
+        
+        container.appendChild(tonalidadCard);
+    }
+    
+    // Si no hay canciones, mostrar mensaje
+    if (tonalidades.length === 0) {
+        container.innerHTML = `
+            <div style="text-align: center; padding: 40px; color: #a0a0d0;">
+                <i class="fas fa-music" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                <h3>No hay canciones disponibles</h3>
+                <p>El repertorio está vacío o no se pudo cargar.</p>
+            </div>
+        `;
+    }
+}
+
+// FUNCIÓN PARA FILTRAR CANCIONES
+function filterSongs() {
+    const searchTerm = document.getElementById('searchSongs').value.toLowerCase();
+    const tonalidadCards = document.querySelectorAll('.tonalidad-card');
+    
+    tonalidadCards.forEach(card => {
+        const canciones = card.querySelectorAll('.cancion-item');
+        let hasMatch = false;
+        
+        canciones.forEach(cancion => {
+            const textoCancion = cancion.textContent.toLowerCase();
+            if (textoCancion.includes(searchTerm)) {
+                cancion.style.display = 'flex';
+                cancion.style.backgroundColor = 'rgba(142, 45, 226, 0.1)';
+                hasMatch = true;
+            } else {
+                cancion.style.display = 'none';
+                cancion.style.backgroundColor = 'transparent';
+            }
+        });
+        
+        // Mostrar/ocultar card según si tiene resultados
+        card.style.display = hasMatch || searchTerm === '' ? 'block' : 'none';
+    });
+}
+
+// FUNCIÓN PARA OBTENER USUARIOS (solo admin)
+async function getUsers() {
+    try {
+        const response = await fetch(`${API_URL}?action=getUsers`);
+        if (!response.ok) {
+            throw new Error('Error en la respuesta del servidor');
+        }
+        
+        const users = await response.json();
+        return users;
+    } catch (error) {
+        console.error('Error al obtener usuarios:', error);
+        return [];
+    }
+}
+
+// MOSTRAR MENÚ PRINCIPAL
+function showMainMenu() {
+    document.getElementById('loginContainer').style.display = 'none';
+    document.getElementById('mainMenu').style.display = 'block';
+    closeMenu();
+    
+    // Actualizar información de usuario
+    document.getElementById('welcomeUser').textContent = `¡Hola, ${currentUser.username}!`;
+    document.getElementById('userRole').textContent = currentUser.role === 'admin' ? 'Administrador' : 'Estudiante';
+    
+    // Mostrar u ocultar sección de administración
+    if (currentUser.role === 'admin') {
+        document.getElementById('adminSection').style.display = 'block';
+    } else {
+        document.getElementById('adminSection').style.display = 'none';
+    }
+    
+    // Cargar opciones según el tipo de usuario
+    loadUserOptions();
+}
+
+// CARGAR OPCIONES DE USUARIO
+function loadUserOptions() {
+    const optionsContainer = document.getElementById('mainOptions');
+    optionsContainer.innerHTML = '';
+    
+    const userOptions = [
+        {
+            icon: 'fa-music',
+            title: 'Teoría Musical',
+            description: 'Aprende los fundamentos de la teoría musical y mejora tus conocimientos.',
+            action: () => showSection('teoria')
+        },
+        {
+            icon: 'fa-book',
+            title: 'Repertorio',
+            description: 'Explora nuestro catálogo de piezas musicales para practicar.',
+            action: () => showRepertorio()
+        },
+        {
+            icon: 'fa-chart-line',
+            title: 'Mi Progreso',
+            description: 'Revisa tu avance y estadísticas de aprendizaje.',
+            action: () => showSection('progreso')
+        }
+    ];
+    
+    // Solo administradores ven la opción de gestión
+    if (currentUser.role === 'admin') {
+        userOptions.push({
+            icon: 'fa-users',
+            title: 'Gestión de Alumnos',
+            description: 'Administra el listado de estudiantes y su información.',
+            action: () => showSection('gestion')
+        });
+    }
+    
+    // Generar las tarjetas de opciones
+    userOptions.forEach(option => {
+        const card = document.createElement('div');
+        card.className = 'floating-card';
+        card.onclick = option.action;
+        
+        card.innerHTML = `
+            <div class="card-icon">
+                <i class="fas ${option.icon}"></i>
+            </div>
+            <h3 class="card-title">${option.title}</h3>
+            <p class="card-desc">${option.description}</p>
+        `;
+        
+        optionsContainer.appendChild(card);
+    });
+}
+
+// MOSTRAR OPCIONES PRINCIPALES
+function showMainOptions() {
+    document.getElementById('repertorioSection').style.display = 'none';
+    document.getElementById('mainOptions').style.display = 'grid';
+    
+    // Limpiar cualquier contenido temporal
+    const mainContent = document.querySelector('.main-content');
+    const welcomeSection = document.querySelector('.welcome-section');
+    const elementsToRemove = mainContent.querySelectorAll('div:not(.welcome-section):not(.floating-cards):not(#repertorioSection)');
+    
+    elementsToRemove.forEach(element => {
+        if (element.parentNode === mainContent) {
+            element.remove();
+        }
+    });
+}
+
+// MODIFICA LA FUNCIÓN showSection PARA ADMIN
+async function showSection(section) {
+    const sectionNames = {
+        'inicio': 'Inicio',
+        'teoria': 'Teoría Musical',
+        'progreso': 'Mi Progreso',
+        'gestion': 'Gestión de Alumnos',
+        'configuracion': 'Configuración'
+    };
+    
+    if (section === 'gestion' && currentUser.role === 'admin') {
+        await showGestionUsuarios();
+    } else {
+        // Para otras secciones, mostrar contenido básico
+        showNotification(`Accediendo a ${sectionNames[section]}...`, "success");
+        
+        // Ocultar todas las secciones primero
+        document.getElementById('mainOptions').style.display = 'none';
+        document.getElementById('repertorioSection').style.display = 'none';
+        
+        // Mostrar contenido temporal
+        const mainContent = document.querySelector('.main-content');
+        const tempContent = document.createElement('div');
+        tempContent.innerHTML = `
+            <div style="text-align: center; padding: 40px;">
+                <h2>${sectionNames[section]}</h2>
+                <p style="color: #a0a0d0; margin: 20px 0;">Esta funcionalidad está en desarrollo.</p>
+                <button class="login-btn" onclick="showMainOptions()" style="width: auto; padding: 10px 20px;">
+                    <i class="fas fa-arrow-left"></i> Volver al Menú Principal
+                </button>
+            </div>
+        `;
+        
+        const welcomeSection = document.querySelector('.welcome-section');
+        mainContent.insertBefore(tempContent, welcomeSection.nextSibling);
+    }
+    
+    closeMenu();
+}
+
+// FUNCIÓN PARA MOSTRAR GESTIÓN DE USUARIOS (admin)
+async function showGestionUsuarios() {
+    // Ocultar opciones principales
+    document.getElementById('mainOptions').style.display = 'none';
+    document.getElementById('repertorioSection').style.display = 'none';
+    
+    // Mostrar mensaje de carga
+    const mainContent = document.querySelector('.main-content');
+    let tempContent = document.createElement('div');
+    tempContent.innerHTML = '<div style="text-align: center; padding: 40px; color: #a0a0d0;"><i class="fas fa-spinner fa-spin"></i> Cargando usuarios...</div>';
+    
+    const welcomeSection = document.querySelector('.welcome-section');
+    mainContent.insertBefore(tempContent, welcomeSection.nextSibling);
+    
+    try {
+        // Obtener usuarios desde la API
+        const users = await getUsers();
+        
+        // Crear tabla de usuarios
+        tempContent.innerHTML = `
+            <div style="padding: 20px;">
+                <h2 style="text-align: center; margin-bottom: 30px; color: #8E2DE2;">Gestión de Usuarios</h2>
+                
+                <div style="background: rgba(255, 255, 255, 0.05); border-radius: 15px; padding: 20px; margin-bottom: 20px;">
+                    <h3 style="margin-bottom: 15px;">Lista de Usuarios</h3>
+                    ${users.length > 0 ? `
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: rgba(142, 45, 226, 0.2);">
+                                        <th style="padding: 12px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">Usuario</th>
+                                        <th style="padding: 12px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">Email</th>
+                                        <th style="padding: 12px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">Rol</th>
+                                        <th style="padding: 12px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">Fecha Registro</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${users.map(user => `
+                                        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                                            <td style="padding: 12px;">${user.username}</td>
+                                            <td style="padding: 12px;">${user.email}</td>
+                                            <td style="padding: 12px;">${user.role}</td>
+                                            <td style="padding: 12px;">${new Date(user.fecha_registro).toLocaleDateString()}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    ` : `
+                        <p style="text-align: center; color: #a0a0d0;">No hay usuarios registrados</p>
+                    `}
+                </div>
+                
+                <div style="text-align: center;">
+                    <button class="login-btn" onclick="showMainOptions()" style="width: auto; padding: 10px 20px;">
+                        <i class="fas fa-arrow-left"></i> Volver al Menú Principal
+                    </button>
+                </div>
+            </div>
+        `;
+        
+    } catch (error) {
+        tempContent.innerHTML = `
+            <div style="text-align: center; padding: 40px; color: #a0a0d0;">
+                <i class="fas fa-exclamation-triangle" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                <h3>Error al cargar usuarios</h3>
+                <p>No se pudo conectar con la base de datos.</p>
+                <button class="login-btn" onclick="showMainOptions()" style="width: auto; padding: 10px 20px; margin-top: 20px;">
+                    <i class="fas fa-arrow-left"></i> Volver al Menú Principal
+                </button>
+            </div>
+        `;
+        console.error('Error en gestión de usuarios:', error);
+    }
+}
+
+// MENÚ HAMBURGUESA
+function toggleMenu() {
+    const menu = document.getElementById('sideMenu');
+    menu.classList.toggle('menu-open');
+}
+
+function closeMenu() {
+    const menu = document.getElementById('sideMenu');
+    menu.classList.remove('menu-open');
+}
+
+// CERRAR SESIÓN
+function logout() {
+    currentUser = null;
+    localStorage.removeItem('currentPianoUser');
+    document.getElementById('mainMenu').style.display = 'none';
+    document.getElementById('loginContainer').style.display = 'flex';
+    closeMenu();
+    showNotification("Sesión finalizada correctamente", "success");
+}
+
+// NOTIFICACIONES
+function showNotification(message, type = 'info') {
+    // Crear elemento de notificación
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    
+    // Icono según el tipo
+    let icon = 'fa-info-circle';
+    if (type === 'error') icon = 'fa-exclamation-circle';
+    if (type === 'success') icon = 'fa-check-circle';
+    if (type === 'warning') icon = 'fa-exclamation-triangle';
+    
+    notification.innerHTML = `<i class="fas ${icon}"></i> ${message}`;
+    
+    // Añadir al cuerpo del documento
+    document.body.appendChild(notification);
+    
+    // Mostrar notificación
+    setTimeout(() => {
+        notification.classList.add('show');
+    }, 10);
+    
+    // Ocultar después de 3 segundos
+    setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => {
+            document.body.removeChild(notification);
+        }, 500);
+    }, 3000);
+}
+
+// FUNCIÓN PARA PROBAR LA CONEXIÓN CON LA API
+async function testConnection() {
+    try {
+        const response = await fetch(API_URL);
+        if (response.ok) {
+            showNotification("Conexión con la API establecida correctamente", "success");
+            return true;
+        }
+    } catch (error) {
+        console.error('Error de conexión con la API:', error);
+        showNotification("No se pudo conectar con la API. Usando modo offline.", "warning");
+        return false;
+    }
+}
+
+// Ejecutar test de conexión al cargar
+setTimeout(testConnection, 2000);
+</script>
+
+</body>
+</html>
